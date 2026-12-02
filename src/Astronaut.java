@@ -42,6 +42,7 @@ public boolean iscrashing;
         bounce();
         xpos = xpos + dx;
         ypos = ypos + dy;
+        hitBox = new Rectangle(xpos,ypos,width,height);
 
     }
 

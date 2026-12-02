@@ -26,12 +26,13 @@ public class BasicGameApp implements Runnable {
     public BufferStrategy bufferStrategy;
     public Image astroPic;
 	public Image galaxypic;
+    public Image rockPic;
 
     public Astronaut astro;
-
     public Astronaut astro2;
-
     public Astronaut astro3;
+
+    public Asteroid rock1;
 
 
     public static void main(String[] args) {
@@ -46,10 +47,14 @@ public class BasicGameApp implements Runnable {
 
         astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png");
 		galaxypic = Toolkit.getDefaultToolkit().getImage("galaxy.png");
+        rockPic = Toolkit.getDefaultToolkit().getImage("rock.png");
+
 
         astro = new Astronaut(10, 100);
         astro2 = new Astronaut(20, 200);
         astro3 = new Astronaut(20, 200);
+
+        rock1 = new Asteroid(200, 300);
 
         randDX = ((int) (Math.random() * 10) + 1);
         randDY = ((int) (Math.random() * 10) + 1);
@@ -84,6 +89,7 @@ public class BasicGameApp implements Runnable {
         astro.move();
         astro2.move();
         astro3.move();
+        rock1.move();
         crashing();
     }
 
@@ -101,6 +107,8 @@ public class BasicGameApp implements Runnable {
                 astro.dy = -astro.dy;
 				astro.iscrashing = true;
 				astro2.iscrashing = true;
+                astro.isAlive = false;
+                astro2.isAlive = false;
             }
             if (astro3.hitBox.intersects(astro.hitBox)) {
                 System.out.println("crash 1,3");
@@ -112,7 +120,8 @@ public class BasicGameApp implements Runnable {
                 astro3.dy = -astro3.dy;
 				astro.iscrashing = true;
 				astro3.iscrashing = true;
-
+                astro.isAlive = false;
+                astro3.isAlive = false;
             }
 
             if (astro2.hitBox.intersects(astro3.hitBox)) {
@@ -125,16 +134,29 @@ public class BasicGameApp implements Runnable {
                 astro2.dy = -astro2.dy;
 				astro3.iscrashing = true;
 				astro2.iscrashing = true;
+                astro3.isAlive = false;
+                astro2.isAlive = false;
             }
 
             if (!astro.hitBox.intersects(astro2.hitBox)) {
                 astro.iscrashing = false;
+                astro.isAlive = false;
+                astro2.isAlive = false;
+
             }
             if (!astro.hitBox.intersects(astro3.hitBox)) {
                 astro.iscrashing = false;
+                astro3.isAlive = false;
+                astro.isAlive = false;
+
+
             }
             if (!astro2.hitBox.intersects(astro3.hitBox)) {
                 astro.iscrashing = false;
+                astro3.isAlive = false;
+                astro2.isAlive = false;
+
+
             }
 
 
@@ -186,17 +208,26 @@ public class BasicGameApp implements Runnable {
         Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
         g.clearRect(0, 0, WIDTH, HEIGHT);
 		g.drawImage(galaxypic, 0,0, WIDTH, HEIGHT, null);
-        g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
+//        if(astro.isAlive == true){
+//            g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
+//        }
+//		if(astro2.isAlive == true){
+//            g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
+//		}
+//        if(astro3.isAlive == true){
+//            g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
+//        }
+//
 
-		if(astro2.isAlive == true){
-			g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
-		}
+        g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
         g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
         g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
+        g.drawImage(rockPic, rock1.xpos, rock1.ypos, rock1.width, rock1.height, null);
 
         g.drawRect(astro.hitBox.x, astro.hitBox.y, astro.hitBox.width, astro.hitBox.height);
         g.drawRect(astro2.hitBox.x, astro2.hitBox.y, astro2.hitBox.width, astro2.hitBox.height);
         g.drawRect(astro3.hitBox.x, astro3.hitBox.y, astro3.hitBox.width, astro3.hitBox.height);
+        g.drawRect(rock1.hitBox.x, rock1.hitBox.y, rock1.hitBox.width, rock1.hitBox.height);
 
 
         g.dispose();
